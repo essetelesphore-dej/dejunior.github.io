@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESSE Assou — Graphiste & étudiant en informatique</title>
+<meta name="description" content="Portfolio d'ESSE Assou, graphiste basé à Lomé et étudiant en première année d'informatique : affiches, identités visuelles, UI design et réseaux sociaux.">
+<meta property="og:title" content="ESSE Assou — Graphiste">
+<meta property="og:description" content="Affiches, identités visuelles, UI design. Graphiste et étudiant en informatique.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
+<style>
+:root{
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+  --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --text-hero:clamp(3rem,.5rem + 7vw,8rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;--space-32:8rem;
+  --bg:#0b0a0d;--surface:#131118;--surface-2:#1b1822;--border:#2a2632;
+  --text:#ece9f1;--muted:#9a95a6;--faint:#5e5969;
+  --accent:#ff6a2b;--accent-hover:#ff8450;--violet:#7c4dff;
+  --radius:.75rem;--ease:cubic-bezier(.16,1,.3,1);
+  --font-display:'Clash Display',system-ui,sans-serif;
+  --font-body:'Satoshi',system-ui,sans-serif;
+  --gutter:clamp(1.25rem,5vw,4rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#0b0a0d}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+
+/* Header */
+.header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s var(--ease),border-color .3s var(--ease);border-bottom:1px solid transparent}
+.header.scrolled{background:rgb(11 10 13 / .82);backdrop-filter:blur(14px);border-color:var(--border)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:var(--font-display);font-weight:600;font-size:var(--text-lg);letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:var(--space-8);font-size:var(--text-sm);color:var(--muted)}
+.nav a{transition:color .18s var(--ease)}
+.nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-6);border-radius:999px;font-size:var(--text-sm);font-weight:500;transition:all .18s var(--ease)}
+.btn-primary{background:var(--accent);color:#0b0a0d}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--muted)}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:var(--space-2) var(--space-4);font:inherit;font-size:var(--text-sm);cursor:pointer}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-block:var(--space-32) var(--space-16);isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.9}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgb(11 10 13/.6) 45%,transparent 75%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-bottom:var(--space-6)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgb(61 220 132/.15)}
+.hero h1{font-family:var(--font-display);font-weight:600;font-size:var(--text-hero);line-height:.92;letter-spacing:-.03em;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:var(--space-8);max-width:46ch;color:var(--muted);font-size:var(--text-base)}
+.hero-cta{margin-top:var(--space-10);display:flex;gap:var(--space-4);flex-wrap:wrap}
+.hero-meta{margin-top:var(--space-20);display:flex;gap:var(--space-12);flex-wrap:wrap;border-top:1px solid var(--border);padding-top:var(--space-6);font-size:var(--text-xs);color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.hero-meta strong{display:block;color:var(--text);font-family:var(--font-display);font-size:var(--text-lg);font-weight:500;letter-spacing:0;text-transform:none;margin-top:var(--space-1)}
+
+/* Sections */
+section{padding-block:clamp(var(--space-16),9vw,var(--space-32))}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-8);margin-bottom:var(--space-12);flex-wrap:wrap}
+.section-head h2{font-family:var(--font-display);font-weight:600;font-size:var(--text-2xl);line-height:1;letter-spacing:-.02em}
+.section-head p{color:var(--muted);max-width:40ch;font-size:var(--text-sm)}
+.label{font-size:var(--text-xs);color:var(--accent);text-transform:uppercase;letter-spacing:.16em;margin-bottom:var(--space-4);display:block}
+
+/* Work grid */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-6)}
+.card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0}
+.card .media{overflow:hidden;aspect-ratio:var(--ar,4/3)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card .info{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6)}
+.card h3{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);letter-spacing:-.01em}
+.card .tag{font-size:var(--text-xs);color:var(--muted)}
+.arrow{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;transition:all .25s var(--ease)}
+.card:hover .arrow{background:var(--accent);border-color:var(--accent);color:#0b0a0d;transform:rotate(-45deg)}
+.c1{grid-column:span 5;--ar:3/4}
+.c2{grid-column:span 7;--ar:4/3}
+.c3{grid-column:span 7;--ar:4/3}
+.c4{grid-column:span 5;--ar:1/1}
+.c5{grid-column:span 5;--ar:3/4}
+.c-cta{grid-column:span 7;display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-10);background:linear-gradient(140deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:var(--radius)}
+.c-cta h3{font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;line-height:1.1;max-width:18ch}
+.c-cta p{color:var(--muted);margin-top:var(--space-4);max-width:42ch}
+.c-cta .btn{align-self:flex-start;margin-top:var(--space-8)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(var(--space-10),6vw,var(--space-24));align-items:start}
+.about-grid h2{font-family:var(--font-display);font-weight:600;font-size:var(--text-2xl);line-height:1.05;letter-spacing:-.02em}
+.about-grid h2 span{color:var(--muted)}
+.about-text p{color:var(--muted);margin-bottom:var(--space-6);max-width:60ch}
+.about-text p strong{color:var(--text);font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-10)}
+.duo div{border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-6);background:var(--surface)}
+.duo h3{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.duo h3 span{color:var(--accent)}
+.duo div:last-child h3 span{color:var(--violet)}
+.duo p{font-size:var(--text-sm);color:var(--muted);margin:0}
+
+/* Skills */
+.skills{border-block:1px solid var(--border);background:var(--surface)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6)}
+.skill-col h3{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);margin-bottom:var(--space-6);display:flex;align-items:center;gap:var(--space-3)}
+.skill-col h3 i{font-style:normal;font-size:var(--text-xs);color:var(--faint);font-family:var(--font-body)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{font-size:var(--text-sm);padding:var(--space-2) var(--space-4);border:1px solid var(--border);border-radius:999px;color:var(--text);background:var(--bg);transition:border-color .18s var(--ease)}
+.chip:hover{border-color:var(--accent)}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-6);counter-reset:s}
+.step{border-top:1px solid var(--border);padding-top:var(--space-6)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--font-display);color:var(--accent);font-size:var(--text-sm);display:block;margin-bottom:var(--space-4)}
+.step h3{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.step p{color:var(--muted);font-size:var(--text-sm)}
+
+/* Contact */
+.contact{text-align:center;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:60vw;height:60vw;max-width:800px;max-height:800px;left:50%;top:60%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 106 43/.18),rgb(124 77 255/.08) 45%,transparent 70%);z-index:-1}
+.contact{isolation:isolate}
+.contact h2{font-family:var(--font-display);font-weight:600;font-size:var(--text-hero);line-height:.95;letter-spacing:-.03em}
+.contact h2 a{color:var(--accent);transition:color .2s}
+.contact h2 a:hover{color:var(--accent-hover)}
+.contact p{color:var(--muted);margin:var(--space-6) auto 0;max-width:44ch}
+.mail{margin-top:var(--space-10);display:inline-flex;align-items:center;gap:var(--space-3);font-size:var(--text-lg);font-family:var(--font-display);border-bottom:1px solid var(--border);padding-bottom:var(--space-2);transition:border-color .2s}
+.mail:hover{border-color:var(--accent)}
+.socials{display:flex;justify-content:center;gap:var(--space-3);margin-top:var(--space-10);flex-wrap:wrap}
+
+footer{border-top:1px solid var(--border);padding-block:var(--space-8);font-size:var(--text-xs);color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+
+/* Modal */
+dialog{border:none;background:var(--surface);color:var(--text);border-radius:var(--radius);max-width:min(960px,92vw);width:100%;max-height:90vh;padding:0;margin:auto;border:1px solid var(--border)}
+dialog::backdrop{background:rgb(0 0 0/.75);backdrop-filter:blur(6px)}
+.modal-inner{display:grid;grid-template-columns:1.1fr 1fr}
+.modal-inner img{width:100%;height:100%;object-fit:cover;max-height:90vh}
+.modal-body{padding:var(--space-10);display:flex;flex-direction:column;gap:var(--space-4);overflow:auto}
+.modal-body h3{font-family:var(--font-display);font-weight:600;font-size:var(--text-xl);line-height:1.1}
+.modal-body p{color:var(--muted);font-size:var(--text-sm)}
+.modal-body dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-6);font-size:var(--text-sm);margin-top:var(--space-4);border-top:1px solid var(--border);padding-top:var(--space-4)}
+.modal-body dt{color:var(--faint)}
+.close{position:absolute;top:var(--space-4);right:var(--space-4);width:40px;height:40px;border-radius:50%;background:rgb(11 10 13/.7);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1.25rem;line-height:1}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .header .btn-primary{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:var(--space-6) var(--gutter);gap:var(--space-4);font-size:var(--text-base)}
+  .work{grid-template-columns:1fr}
+  .work>*{grid-column:1/-1 !important}
+  .c-cta{padding:var(--space-8)}
+  .about-grid,.skills-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .modal-inner{grid-template-columns:1fr}
+  .modal-inner img{max-height:45vh}
+  .modal-body{padding:var(--space-6)}
+  .hero-meta{gap:var(--space-8)}
+  .hero-bg img{object-position:70% center;opacity:.6}
+}
+@media (max-width:520px){.steps,.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="ESSE Assou, accueil">esse<span>.</span>assou</a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Travaillons ensemble</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"><img src="assets/hero.webp" alt="" width="1430" height="804"></div>
+    <div class="wrap" style="width:100%">
+      <span class="eyebrow"><span class="dot"></span>Disponible pour des projets freelance</span>
+      <h1>Je donne <em>forme</em> à vos idées.</h1>
+      <p class="hero-sub">Je suis ESSE Assou Telesphore, Graphiste basé à Lomé et étudiant en première année d'informatique à l'UCAO-UUT. Je crée des identités visuelles, des affiches et des interfaces qui allient créativité et logique.</p>
+      <div class="hero-cta">
+                <figure class="hero-photo"><img src="ESSEAssou.jpg" alt="Portrait d’ESSE Assou" width="800" height="1000"></figure>
+        <a href="#projets" class="btn btn-primary">Voir mes projets <span aria-hidden="true">↓</span></a>
+        <a href="#contact" class="btn btn-ghost">Me contacter</a>
+      </div>
+      <div class="hero-meta">
+        <div>Métier<strong>Graphiste</strong></div>
+        <div>Études<strong>Informatique, 1re année</strong></div>
+        <div>Basé à<strong>Lomé, Togo</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="label">Sélection</span><h2>Projets récents</h2></div>
+        <p>Une sélection de travaux en design graphique, identité de marque et interface. Cliquez sur un projet pour en savoir plus.</p>
+      </div>
+      <div class="work">
+        <button class="card c1 reveal" data-id="0"><div class="media"><img src="assets/p1.webp" alt="Affiche géométrique orange et violette pour un festival afrobeat" loading="lazy"></div><div class="info"><div><h3>Festival Afrobeat Lomé</h3><span class="tag">Affiche · Print</span></div><span class="arrow" aria-hidden="true">→</span></div></button>
+        <button class="card c2 reveal" data-id="1"><div class="media"><img src="assets/p2.webp" alt="Identité visuelle d'une marque de café : sachet, cartes de visite et tasse" loading="lazy"></div><div class="info"><div><h3>Kafé Kpalimé</h3><span class="tag">Identité visuelle · Packaging</span></div><span class="arrow" aria-hidden="true">→</span></div></button>
+        <button class="card c3 reveal" data-id="2"><div class="media"><img src="assets/p3.webp" alt="Maquette d'application mobile en mode sombre sur deux smartphones" loading="lazy"></div><div class="info"><div><h3>Budget+ App</h3><span class="tag">UI design · Mobile</span></div><span class="arrow" aria-hidden="true">→</span></div></button>
+        <button class="card c4 reveal" data-id="3"><div class="media"><img src="assets/p4.webp" alt="Grille de publications Instagram aux motifs géométriques colorés" loading="lazy"></div><div class="info"><div><h3>Campagne Wax</h3><span class="tag">Réseaux sociaux</span></div><span class="arrow" aria-hidden="true">→</span></div></button>
+        <button class="card c5 reveal" data-id="4"><div class="media"><img src="assets/p5.webp" alt="Affiche pour stand de Riz au Gras" loading="lazy"></div><div class="info"><div><h3>Les Fils du Kente</h3><span class="tag">Édition · Couverture</span></div><span class="arrow" aria-hidden="true">→</span></div></button>
+        <div class="c-cta reveal">
+          <div>
+            <span class="label">Votre projet ici</span>
+            <h3>Un logo, une affiche ou une interface à créer ?</h3>
+            <p>Je suis ouvert aux collaborations, missions freelance et stages. Parlons de votre idée.</p>
+          </div>
+          <a href="#contact" class="btn btn-primary">Démarrer un projet <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="label">À propos</span>
+        <h2>Entre le pixel <span>et le code.</span></h2>
+      </div>
+      <div class="about-text reveal">
+        <p>Passionné par l'image depuis toujours, j'ai fait du <strong>graphisme</strong> mon métier : créer des visuels qui racontent une histoire et marquent les esprits.</p>
+        <p>Aujourd'hui en <strong>première année d'informatique</strong>, j'apprends à donner vie à mes idées. Cette double casquette me permet de concevoir des visuels plus réfléchis, des interfaces plus cohérentes et de mieux dialoguer avec les développeurs.</p>
+        <p>Mon objectif : devenir un designer capable d'aller de l'idée jusqu'au produit fini.</p>
+        <div class="duo">
+          <div><h3><span>●</span> Design</h3><p>Identité visuelle, affiches, réseaux sociaux, mise en page.</p></div>
+          <div><h3><span>●</span> Informatique</h3><p>Algorithmique, bases du web, logique de programmation.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences" class="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="label">Boîte à outils</span><h2>Compétences</h2></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-col reveal"><h3>Design graphique <i>01</i></h3><div class="chips"><span class="chip">Identité visuelle</span><span class="chip">Logo</span><span class="chip">Affiches</span><span class="chip">Typographie</span><span class="chip">Mise en page</span><span class="chip">Réseaux sociaux</span></div></div>
+        <div class="skill-col reveal"><h3>Logiciels <i>02</i></h3><div class="chips"><span class="chip">Remove BG</span><span class="chip">Photoshop</span><span class="chip">Pinterest</span><span class="chip">Canva</span></div></div>
+        <div class="skill-col reveal"><h3>Informatique <i>03</i></h3><div class="chips"><span class="chip">HTML & CSS</span><span class="chip">Algorithmique</span><span class="chip">UI / UX</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="label">Méthode</span><h2>Comment je travaille</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Écouter</h3><p>Comprendre votre projet, votre public et vos objectifs.</p></div>
+        <div class="step reveal"><h3>Explorer</h3><p>Recherches, références et premières pistes créatives.</p></div>
+        <div class="step reveal"><h3>Créer</h3><p>Conception des visuels et ajustements selon vos retours.</p></div>
+        <div class="step reveal"><h3>Livrer</h3><p>Fichiers finaux prêts pour l'impression et le web.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <span class="label">Contact</span>
+      <h2>Créons <a href="mailto:essetelesphore@gmail.com">ensemble.</a></h2>
+      <p>Une idée, une mission ou une simple question ? Écrivez-moi, je réponds rapidement.</p>
+      <a class="mail" href="mailto:essetelesphore@gmail.com">essetelesphore@gmail.com <span aria-hidden="true">↗</span></a>
+      <div class="socials">
+        <a class="btn btn-ghost" href="https://www.behance.net/assoutesse" aria-label="Behance (lien à compléter)">Behance</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/es.telesphore/" aria-label="Instagram (lien à compléter)">Instagram</a>
+        <a class="btn btn-ghost" href="https://tg.linkedin.com/in/assou-telesphore-esse-11227a449" aria-label="LinkedIn (lien à compléter)">LinkedIn</a>
+        <a class="btn btn-ghost" href="wa.me/+22878214204" aria-label="WhatsApp (lien à compléter)">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 ESSE Assou. Tous droits réservés.</span><span>Lomé, Togo</span></div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <button class="close" id="mClose" aria-label="Fermer">×</button>
+  <div class="modal-inner">
+    <img id="mImg" src="" alt="">
+    <div class="modal-body">
+      <span class="label" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <dl id="mMeta"></dl>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const projects=[
+ {t:"Festival Afrobeat Lomé",tag:"Affiche · Print",img:"assets/p1.webp",d:"Affiche pour un festival de musique afrobeat. Formes géométriques audacieuses et contraste orange/violet pour traduire l'énergie et le rythme de la musique.",m:{Client:"Projet personnel",Année:"2026",Outils:"Illustrator, Photoshop"}},
+ {t:"Kafé Kpalimé",tag:"Identité visuelle · Packaging",img:"assets/p2.webp",d:"Création de l'identité d'une marque de café torréfié : logo, emballage, cartes de visite et déclinaisons. Une image chaleureuse et premium inspirée des plateaux de Kpalimé.",m:{Client:"Projet fictif",Année:"2026",Outils:"Illustrator, Photoshop"}},
+ {t:"Budget+ App",tag:"UI design · Mobile",img:"assets/p3.webp",d:"Conception de l'interface d'une application de gestion de budget pour étudiants. Un projet qui réunit mes deux passions : le design et l'informatique.",m:{Contexte:"Projet d'études",Année:"2026",Outils:"Figma"}},
+ {t:"Campagne Wax",tag:"Réseaux sociaux",img:"assets/p4.webp",d:"Série de visuels pour Instagram inspirés des motifs wax. Une grille cohérente pensée pour augmenter la visibilité et l'engagement d'une marque de mode.",m:{Client:"Projet personnel",Année:"2025",Outils:"Photoshop, Canva"}},
+ {t:"Les Fils du Kente",tag:"Édition · Couverture",img:"assets/p5.webp",d:"Couverture de roman inspirée des motifs du kente. Un travail sur la composition, la couleur et la symbolique culturelle.",m:{Client:"Projet personnel",Année:"2025",Outils:"Illustrator, InDesign"}}
+];
+const modal=document.getElementById('modal');
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+  const p=projects[c.dataset.id];
+  mImg.src=p.img;mImg.alt=p.t;mTitle.textContent=p.t;mTag.textContent=p.tag;mDesc.textContent=p.d;
+  mMeta.innerHTML=Object.entries(p.m).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  modal.showModal();
+}));
+mClose.onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+const header=document.getElementById('header');
+const onScroll=()=>header.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const nav=document.getElementById('nav');
+menuBtn.onclick=()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.textContent=o?'Fermer':'Menu'};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');menuBtn.textContent='Menu';menuBtn.setAttribute('aria-expanded',false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
